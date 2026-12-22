@@ -5,7 +5,7 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -59,8 +59,8 @@ class AccountsFlowTest {
 
     @Test
     fun invalidFormIsNotSaved() {
-        waitFor("Add account")
-        compose.onNodeWithText("Add account").performClick()
+        waitFor("No accounts yet. Add your first one to see your balance here.")
+        compose.onNodeWithContentDescription("Add account").performClick()
         waitFor("Balance")
         compose.onNodeWithText("Balance").performTextInput("abc")
         compose.onNodeWithText("Save").performScrollTo().performClick()
@@ -69,7 +69,7 @@ class AccountsFlowTest {
     }
 
     private fun addAccount(name: String, amount: String, type: String, owed: Boolean = false) {
-        compose.onNodeWithText("Add account").performClick()
+        compose.onNodeWithContentDescription("Add account").performClick()
         waitFor("Name")
         compose.onNodeWithText("Name").performTextInput(name)
         compose.onNodeWithText(type).performClick()

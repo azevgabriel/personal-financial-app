@@ -47,7 +47,8 @@ fun AccountsScreen(viewModel: AccountsViewModel, onAdd: () -> Unit, onOpen: (Lon
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 onClick = onAdd,
-                icon = { Icon(painterResource(R.drawable.ic_add), contentDescription = null) },
+                // The button hides its text from screen readers, so the icon carries the label.
+                icon = { Icon(painterResource(R.drawable.ic_add), stringResource(R.string.add_account)) },
                 text = { Text(stringResource(R.string.add_account)) },
             )
         },
@@ -79,7 +80,6 @@ private fun AccountList(accounts: List<Account>, onOpen: (Long) -> Unit, modifie
         item(key = "totals") { Totals(accounts.totalsByCurrency()) }
         items(accounts, key = Account::id) { account ->
             ListItem(
-                headlineContent = { Text(account.name) },
                 supportingContent = { Text(stringResource(account.type.label)) },
                 trailingContent = {
                     Text(
@@ -89,7 +89,7 @@ private fun AccountList(accounts: List<Account>, onOpen: (Long) -> Unit, modifie
                     )
                 },
                 modifier = Modifier.clickable { onOpen(account.id) },
-            )
+            ) { Text(account.name) }
         }
     }
 }
