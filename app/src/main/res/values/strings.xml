@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">Finance</string>
+    <string name="accounts_title">Accounts</string>
+    <string name="accounts_empty">No accounts yet. Add your first one to see your balance here.</string>
+    <string name="total_balance">Total balance</string>
+    <string name="add_account">Add account</string>
+    <string name="edit_account">Edit account</string>
+    <string name="delete_account">Delete account</string>
+    <string name="account_name">Name</string>
+    <string name="account_type">Type</string>
+    <string name="balance">Balance</string>
+    <string name="money_owed">I owe this amount</string>
+    <string name="currency">Currency code</string>
+    <string name="error_name">Enter a name</string>
+    <string name="error_amount">Enter a valid amount</string>
+    <string name="error_currency">Enter a currency code, such as BRL or USD</string>
+    <string name="delete_question">Delete %1$s?</string>
+    <string name="delete_explanation">This can\'t be undone.</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="back">Back</string>
+    <string name="type_checking">Checking</string>
+    <string name="type_savings">Savings</string>
+    <string name="type_cash">Cash</string>
+    <string name="type_credit_card">Credit card</string>
+    <string name="type_investment">Investment</string>
+</resources>
